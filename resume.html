@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Ronel A. Jazareno</title>
+    <style>
+        :root{
+            --bg-start: #f3fbff;
+            --bg-end: #e6f6ff;
+            --card: #ffffff;
+            --primary: #2b8cff;
+            --muted: #6b7280;
+            --accent: #bfe5ff;
+            --shadow: rgba(43,140,255,0.12);
+        }
+
+        *{box-sizing:border-box;margin:0;padding:0}
+        html,body{height:100%}
+        body{
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            line-height:1.6;
+            background: linear-gradient(180deg,var(--bg-start),var(--bg-end));
+            color:#123;
+            -webkit-font-smoothing:antialiased;
+            padding-bottom:60px;
+        }
+
+        .wrapper{max-width:900px;margin:30px auto;padding:0 18px}
+
+        /* sticky nav */
+        .sticky-nav{position:sticky;top:10px;background:transparent;padding:8px 0;z-index:100}
+        .nav-container{background:linear-gradient(90deg,rgba(255,255,255,0.9),rgba(255,255,255,0.75));backdrop-filter: blur(6px);border-radius:12px;padding:6px 12px;box-shadow:0 6px 18px var(--shadow)}
+        .nav-menu{display:flex;list-style:none;justify-content:center;gap:6px;margin:0;padding:0}
+        .nav-menu a{display:block;padding:10px 16px;text-decoration:none;color:var(--muted);font-weight:600;border-radius:8px;transition:all 220ms ease}
+        .nav-menu a:hover{background:var(--accent);color:var(--primary);transform:translateY(-2px)}
+        .nav-menu a.active{color:var(--primary);box-shadow:inset 0 -3px 0 var(--primary)}
+
+        /* profile */
+        .profile-section{display:flex;gap:28px;align-items:center;padding:20px;background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.9));border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,0.06);overflow:hidden;transform:translateY(0);}
+        .profile-image{flex:0 0 210px}
+        .profile-image img{width:100%;height:260px;object-fit:cover;border-radius:12px;border:4px solid rgba(255,255,255,0.6);box-shadow:0 12px 30px rgba(43,140,255,0.12);transition:transform 400ms ease}
+        .profile-image img.float{animation:float 6s ease-in-out infinite}
+        @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+        .profile-info{flex:1;padding:6px 2px}
+        .profile-info h2{font-size:2rem;color:var(--primary);margin-bottom:8px}
+        .info-item{margin:12px 0;color:var(--muted);font-size:1rem}
+        .info-label{font-weight:700;color:#334155;display:inline-block;width:100px}
+        .description{margin-top:14px;color:#334155}
+
+        /* content */
+        .content-section{margin-top:22px;padding:22px;background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.9));border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,0.04)}
+        .content-section + .content-section{margin-top:18px}
+        .resume-item{margin-bottom:18px;padding:18px;background:linear-gradient(180deg,#ffffff,var(--card));border-radius:10px;border-left:6px solid var(--primary);opacity:0;transform:translateY(18px);transition:all 560ms cubic-bezier(.2,.9,.2,1)}
+        .resume-item.in-view{opacity:1;transform:none}
+        .resume-item h3{margin:0 0 6px 0;color:#0f172a}
+        .resume-item p{margin:6px 0;color:var(--muted)}
+
+        /* skills */
+        .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+        .skill-category{padding:18px;border-radius:10px;background:linear-gradient(180deg,rgba(191,229,255,0.4),rgba(255,255,255,0.6));box-shadow:inset 0 1px 0 rgba(255,255,255,0.6);opacity:0;transform:translateY(12px);transition:all 560ms ease}
+        .skill-category.in-view{opacity:1;transform:none}
+        .skill-category h4{margin:0 0 12px;color:#04305b}
+
+        .skill-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+        .skill-list li{display:block}
+        .skill-name{font-weight:600;color:#0b2a44;margin-bottom:6px}
+        .skill-bar{height:10px;background:#e8f7ff;border-radius:999px;overflow:hidden}
+        .skill-fill{height:100%;width:0;background:linear-gradient(90deg,var(--primary),#7cc0ff);border-radius:999px;transition:width 1000ms cubic-bezier(.2,.9,.2,1)}
+        .skill-category.in-view .skill-fill{width:var(--level)}
+
+        /* small screens */
+        @media (max-width:768px){
+            .profile-section{flex-direction:column;text-align:center}
+            .profile-image{align-self:center}
+            .wrapper{padding:14px}
+            .profile-image img{height:220px}
+            .nav-menu{flex-wrap:wrap}
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <nav class="sticky-nav" aria-label="Main navigation">
+            <div class="nav-container">
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="resume.html" class="active">Resume</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <section class="profile-section reveal" id="profile">
+            <div class="profile-image">
+                <img src="image/ronel.png" alt="Ronel A. Jazareno" class="float">
+            </div>
+
+            <div class="profile-info">
+                <h2>Ronel A. Jazareno</h2>
+
+                <div class="info-item">
+                    <span class="info-label">Age:</span>
+                    <span>22</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Address:</span>
+                    <span>Sta. Remedios Bulan Sorsogon, Philippines</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Course:</span>
+                    <span>Bachelor of Science in Information System</span>
+                </div>
+
+                <div class="description">
+                    <strong>Description:</strong><br>
+                    Passionate Information System student with a strong foundation in programming and software development. Dedicated to learning emerging technologies and applying innovative solutions to real-world problems. Eager to contribute to meaningful projects and grow professionally in the field of technology.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="education">
+            <h2>Education</h2>
+            <div class="resume-item reveal">
+                <h3>Bachelor of Science in Information System</h3>
+                <p><strong>Sorsogon State University</strong> | 2025 - Present</p>
+                <p>Currently pursuing a degree in Information System with focus on software development and emerging technologies.</p>
+            </div>
+        </section>
+
+        <section class="content-section" id="skills">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category reveal">
+                    <h4>Programming Languages</h4>
+                    <ul class="skill-list">
+                        <li>
+                            <div class="skill-name">JavaScript</div>
+                            <div class="skill-bar"><div class="skill-fill" style="--level:90%"></div></div>
+                        </li>
+                        <li>
+                            <div class="skill-name">Python</div>
+                            <div class="skill-bar"><div class="skill-fill" style="--level:80%"></div></div>
+                        </li>
+                        <li>
+                            <div class="skill-name">Java</div>
+                            <div class="skill-bar"><div class="skill-fill" style="--level:70%"></div></div>
+                        </li>
+                        <li>
+                            <div class="skill-name">HTML / CSS</div>
+                            <div class="skill-bar"><div class="skill-fill" style="--level:95%"></div></div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="skill-category reveal">
+                    <h4>Technologies</h4>
+                    <ul class="skill-list">
+                        <li>
+                            <div class="skill-name">React</div>
+                            <div class="skill-bar"><div class="skill-fill" style="--level:78%"></div></div>
+                        </li>
+                        <li>
+                            <div class="skill-name">Node.js</div>
+                            <div class="skill-bar"><div class="skill-fill" style="--level:72%"></div></div>
+                        </li>
+                        <li>
+                            <div class="skill-name">Git</div>
+                            <div class="skill-bar"><div class="skill-fill" style="--level:85%"></div></div>
+                        </li>
+                        <li>
+                            <div class="skill-name">SQL</div>
+                            <div class="skill-bar"><div class="skill-fill" style="--level:68%"></div></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="experience">
+            <h2>Experience</h2>
+            <div class="resume-item reveal">
+                <h3>Student Developer</h3>
+                <p><strong>Personal Projects</strong> | 2025 - Present</p>
+                <p>Developing web applications and learning new technologies through hands-on projects and coursework.</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Reveal on scroll and animate skill bars
+        (function(){
+            const reveals = document.querySelectorAll('.reveal');
+            const options = {threshold:0.15};
+            const io = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting){
+                        entry.target.classList.add('in-view');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, options);
+
+            reveals.forEach(r => io.observe(r));
+
+            // Simple scrollspy for nav links
+            const sections = Array.from(document.querySelectorAll('section[id]'));
+            const navLinks = Array.from(document.querySelectorAll('.nav-menu a'));
+
+            function onScroll(){
+                const scrollPos = window.scrollY + 120;
+                let currentId = '';
+                for(const sec of sections){
+                    if(sec.offsetTop <= scrollPos && (sec.offsetTop + sec.offsetHeight) > scrollPos){
+                        currentId = sec.id;
+                        break;
+                    }
+                }
+                navLinks.forEach(a => {
+                    const href = a.getAttribute('href') || '';
+                    if(href.includes(currentId)){
+                        a.classList.add('active');
+                    } else {
+                        a.classList.remove('active');
+                    }
+                });
+            }
+            window.addEventListener('scroll', onScroll, {passive:true});
+            window.addEventListener('load', onScroll);
+
+            // Smooth scroll for internal links (if any)
+            document.querySelectorAll('.nav-menu a[href^="#"]').forEach(a => {
+                a.addEventListener('click', e => {
+                    e.preventDefault();
+                    const id = a.getAttribute('href').slice(1);
+                    const el = document.getElementById(id);
+                    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
